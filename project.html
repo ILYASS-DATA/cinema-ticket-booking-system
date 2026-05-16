@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>cinema ticket</title>
+    <style>
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at left, #0b2d2f, #020202);
+            color: white;
+            align-items: center;
+        }
+
+        .ticket-banner img {
+            width: 400px;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+
+        h2 {
+            margin: 20px;
+        }
+
+        .row {
+            display: flex;
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        .row::-webkit-scrollbar {
+            display: none;
+            align-items: center;
+        }
+
+        .movie {
+            min-width: 200px;
+            height: 300px;
+            margin-right: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.25s ease;
+            cursor: pointer;
+        }
+
+        .movie img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .movie:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .info {
+            position: absolute;
+            bottom: 0;
+            width: 80%;
+            padding: 8px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .info h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .info span {
+            color: #f5c542;
+            font-weight: bold;
+        }
+
+        .movie:hover .info {
+            opacity: 1;
+        }
+
+        .btn {
+            padding: 10px 10px;
+            border: none;
+            border-radius: 15px;
+            color: waite;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 1s;
+        }
+
+        .btn {
+            background-color: rgb(9, 145, 131);
+        }
+
+
+        .btn:hover {
+            opacity: 0.8;
+            transform: scale(1.5);
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ticket-banner">
+        <img src="file:///C:/Users/ilyas/OneDrive/Bureau/Cinema%20Ticket%20-%203.png" alt="Cinema Ticket">
+    </div>
+    <h2>Films populaires</h2>
+
+
+    <div class="movie">
+        <img src="file:///C:/Users/ilyas/OneDrive/Bureau/Habillage_Dynamique_2760x720-99eX.webp">
+        <div class="info">
+            <h3>HARRY POTTER</h3>
+            <span>40 DH</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="movie"><img
+                src="file:///C:/Users/ilyas/OneDrive/Bureau/movie&uuid=7F93F85E-1A92-45E8-9DCE-7DF47EB27C39.avif">
+            <div class="info">
+                <h3>BOB L'ÉPONGE</h3>
+                <span>23 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/rebelle-GRD.webp">
+            <div class="info">
+                <h3>REBELLE</h3>
+                <span>76 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/Little-Mermaid-Poster-691x1024.jpg">
+            <div class="info">
+                <h3>LITTLE MERMAID</h3>
+                <span>41 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/affiche-film-titanic.png">
+            <div class="info">
+                <h3>TITANIC</h3>
+                <span>32 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/le-dernier-jaguar.png">
+            <div class="info">
+                <h3>LE DERNIER JAGUAR</h3>
+                <span>87 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/image_9e35a739.jpeg">
+            <div class="info">
+                <h3>ALADDIN</h3>
+                <span>49 DH</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/DRAGONS_120_DECLI3-400x650.jpg.webp">
+            <div class="info">
+                <h3>LE FURIE NOCTURNE</h3>
+                <span>38 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/john-wick-3-dvd-bil-2d_orig.jpg">
+            <div class="info">
+                <h3>JOHN WICK 3</h3>
+                <span>25 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/mercato-affiche.jpg">
+            <div class="info">
+                <h3>MERCATO</h3>
+                <span>70 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/8dfdfb03871a8b2d5863aa2818c195cc.webp">
+            <div class="info">
+                <h3>AGENTS UN PEU TROP SECRETS</h3>
+                <span>58 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img src="file:///C:/Users/ilyas/OneDrive/Bureau/la-plateforme-2-fsd68pen_orig.jpg">
+            <div class="info">
+                <h3>LA PLATEFORME 2</h3>
+                <span>67 DH</span>
+            </div>
+        </div>
+        <div class="movie"><img
+                src="file:///C:/Users/ilyas/OneDrive/Bureau/Le-nouveau-film-Disney-qui-va-vous-surprendre.webp">
+            <div class="info">
+                <h3>INTO THE WOODS</h3>
+                <span>32 DH</span>
+            </div>
+        </div>
+    </div>
+    <li><a href="project2.HTML" target="zone">
+            <button class="btn">acheter votre ticket</button>
+        </a>
+    </li>
+</body>
+
+</html>

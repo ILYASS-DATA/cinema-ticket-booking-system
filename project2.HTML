@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Réservation Cinéma</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at left, #0b2d2f, #020202);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .film-selection {
+            margin-bottom: 20px;
+        }
+
+        select {
+            padding: 5px;
+            font-size: 16px;
+        }
+
+        .salle {
+            display: grid;
+            grid-template-columns: repeat(10, 40px);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .siege {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            user-select: none;
+        }
+
+        .disponible {
+            background-color: green;
+        }
+
+        .reserve {
+            background-color: red;
+            cursor: not-allowed;
+        }
+
+        .selectionne {
+            background-color: blue;
+        }
+
+        .details {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #f5c542;
+            color: #000;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            background-color: #888;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Réservation de ticket </h1>
+
+    <div class="film-selection">
+        <label for="films">Choisissez un film :</label>
+        <select id="films">
+
+            <option value="40">Harry Potter - 40 DH</option>
+            <option value="25">Bob l'éponge - 25 DH</option>
+            <option value="76">REBELLE - 76 DH</option>
+            <option value="41">LITTLE MERMAID - 41 DH</option>
+            <option value="32">TITANIC - 32 DH</option>
+            <option value="87">LE DERNIER JAGUAR - 87 DH</option>
+            <option value="49">ALADDIN - 49 DH</option>
+            <option value="38">LE FURIE NOCTURNE - 38 DH</option>
+            <option value="25">JOHN WICK 3 - 25 DH</option>
+            <option value="70">MERCATO - 70 DH</option>
+            <option value="58">AGENTS UN PEU TROP SECRETS - 58 DH</option>
+            <option value="67">LA PLATEFORME 2 - 67 DH</option>
+            <option value="32">INTO THE WOODS - 32 DH</option>
+
+        </select>
+    </div>
+
+    <div class="salle" id="salle">
+    </div>
+
+    <div class="details">
+        <p>Sièges sélectionnés : <span id="nombre">0</span></p>
+        <p>Prix total : <span id="total">0</span> DH</p>
+    </div>
+
+    <button id="confirmer">Confirmer la réservation</button>
+
+    <script>
+        const salle = document.getElementById("salle");
+        const films = document.getElementById("films");
+        const nombreSpan = document.getElementById("nombre");
+        const totalSpan = document.getElementById("total");
+        const confirmer = document.getElementById("confirmer");
+
+        const lignes = 5;
+        const colonnes = 10;
+        let selection = [];
+
+        const reserves = [2, 7, 12, 23, 34];
+
+        for (let i = 0; i < lignes * colonnes; i++) {
+            const div = document.createElement("div");
+            div.classList.add("siege");
+            if (reserves.includes(i)) {
+                div.classList.add("reserve");
+                div.innerText = "X";
+            } else {
+                div.classList.add("disponible");
+                div.innerText = i + 1;
+                div.addEventListener("click", () => {
+                    if (div.classList.contains("selectionne")) {
+                        div.classList.remove("selectionne");
+                        div.classList.add("disponible");
+                        selection = selection.filter(s => s !== i);
+                    } else {
+                        div.classList.remove("disponible");
+                        div.classList.add("selectionne");
+                        selection.push(i);
+                    }
+                    updateDetails();
+                });
+            }
+            salle.appendChild(div);
+        }
+
+        function updateDetails() {
+            const prixFilm = parseInt(films.value);
+            nombreSpan.innerText = selection.length;
+            totalSpan.innerText = selection.length * prixFilm;
+        }
+
+        confirmer.addEventListener("click", () => {
+            if (selection.length === 0) {
+                alert("Veuillez sélectionner au moins un siège !");
+                return;
+            }
+            alert(`Réservation confirmée pour ${selection.length} siège(s)\nTotal : ${totalSpan.innerText} DH\nSièges : ${selection.map(i => i + 1).join(", ")}`);
+        });
+    </script>
+
+</body>
+
+</html>
